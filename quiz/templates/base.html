@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Quiz & Events App{% endblock %}</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .nav-link {
+            transition: color 0.2s ease-in-out;
+        }
+        .nav-link:hover {
+            color: #e0e7ff;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex flex-col">
+
+    <!--Navbar -->
+    <nav class="bg-indigo-600 text-white shadow-md">
+        <div class="container mx-auto flex justify-between items-center py-4 px-6">
+            
+        
+            <a href="/" class="text-2xl font-bold tracking-wide hover:text-indigo-200">
+                Quiz & Events
+            </a>
+
+            <!-- Navigation Links -->
+            <div class="space-x-6 text-lg">
+                <a href="/" class="nav-link">Home</a>
+                <a href="/quiz_list" class="nav-link">Quiz List</a>
+                <a href="/quiz_attempts" class="nav-link">Quiz Attempts</a>
+                <a href="/results" class="nav-link">Results</a>
+                <a href="/events" class="nav-link">Events</a>
+            </div>
+        </div>
+    </nav>
+
+
+    <main class="flex-grow container mx-auto mt-8 px-6">
+        {% block content %}
+        
+        {% endblock %}
+    </main>
+
+    <!--Footer -->
+    <footer class="bg-gray-800 text-gray-300 mt-10 py-4">
+        <div class="container mx-auto text-center text-sm">
+            <p>&copy; {{ now|date:"Y" }} Quiz & Events App. All rights reserved.</p>
+        </div>
+    </footer>
+
+</body>
+</html>

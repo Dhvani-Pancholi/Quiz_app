@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}Home | Quiz & Events{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-gradient-to-r from-indigo-600 to-purple-600 text-white rounded-2xl shadow-lg p-10 text-center">
+    <!-- Headline: brief, friendly greeting to set the tone -->
+    <h1 class="text-4xl md:text-5xl font-extrabold mb-4">
+        Welcome to <span class="text-yellow-300">Quiz & Events</span> Platform 🎯
+    </h1>
+    <p class="text-lg md:text-xl mb-6 text-indigo-100">
+        Test your knowledge through fun quizzes and explore exciting upcoming events near you.
+    </p>
+    <div class="flex flex-col md:flex-row justify-center gap-4">
+        <a href="/quiz_list" 
+           class="bg-yellow-400 text-gray-900 px-6 py-3 rounded-full font-semibold hover:bg-yellow-300 transition">
+            Browse Quizzes
+        </a>
+        <a href="/events" 
+           class="bg-white text-indigo-700 px-6 py-3 rounded-full font-semibold hover:bg-indigo-100 transition">
+            View Events
+        </a>
+    </div>
+</section>
+
+<!-- Features Section -->
+<section class="mt-16 grid grid-cols-1 md:grid-cols-3 gap-8 text-center">
+    <!--  Quizzes Feature -->
+    <div class="bg-white p-8 rounded-2xl shadow hover:shadow-lg transition">
+        <div class="text-indigo-600 mb-4 text-5xl">🧠</div>
+        <h3 class="text-2xl font-bold mb-2">Interactive Quizzes</h3>
+        <p class="text-gray-600">
+            Participate in topic-based quizzes and get instant results with detailed score breakdowns.
+        </p>
+    </div>
+
+    <!--  Event Feature  -->
+    <div class="bg-white p-8 rounded-2xl shadow hover:shadow-lg transition">
+        <div class="text-indigo-600 mb-4 text-5xl">📅</div>
+        <h3 class="text-2xl font-bold mb-2">Upcoming Events</h3>
+        <p class="text-gray-600">
+            Stay updated with educational, cultural, and tech events happening around you.
+        </p>
+    </div>
+
+     <!--  Progress Feature  -->
+    <div class="bg-white p-8 rounded-2xl shadow hover:shadow-lg transition">
+        <div class="text-indigo-600 mb-4 text-5xl">🏆</div>
+        <h3 class="text-2xl font-bold mb-2">Track Your Progress</h3>
+        <p class="text-gray-600">
+            View scores across attempts, track improvements and identify strengths and weaknesses
+        </p>
+    </div>
+</section>
+
+<!--  Explore Events  -->
+<section class="mt-20 bg-indigo-50 rounded-2xl p-10 text-center">
+    <h2 class="text-3xl font-bold text-indigo-700 mb-4">✨ Don’t Miss Our Upcoming Events ✨</h2>
+    <p class="text-gray-600 mb-8">
+        Discover new opportunities to learn, connect, and grow. Be part of our latest happenings!
+    </p>
+    <a href="/events" 
+       class="bg-indigo-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-indigo-500 transition">
+        Explore Events
+    </a>
+</section>
+
+<!-- Quiz start -->
+<section class="mt-16 text-center">
+    <p class="text-gray-700 text-lg mb-4">Ready to start your journey?</p>
+    <a href="/quiz_list" 
+       class="bg-indigo-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-indigo-500 transition">
+       Start a Quiz Now
+    </a>
+</section>
+{% endblock %}

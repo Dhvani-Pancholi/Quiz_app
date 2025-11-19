@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+
+{% block title %}Quiz Attempts{% endblock %}
+
+{% block content %}
+<div class="max-w-4xl mx-auto">
+    <h1 class="text-3xl font-bold text-gray-800 mb-8">Quiz Attempts</h1>
+    <!-- Display Quiz Attempts Here -->
+    {% if submissions %}
+    <div class="bg-white shadow-lg rounded-lg overflow-hidden">
+        <table class="min-w-full">
+            <thead class="bg-gray-100">
+                <tr>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Quiz</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">User</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Score</th>
+                    <th class="px-6 py-3 text-left text-xs font-medium text-gray-500 uppercase tracking-wider">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-gray-200">
+                {% for submission in submissions %}
+                <tr class="hover:bg-gray-50">
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ submission.quiz.title }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ submission.user_name }}</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm text-gray-900">{{ submission.score }}%</td>
+                    <td class="px-6 py-4 whitespace-nowrap text-sm">
+                        <a href="/result/{{submission.id}}" class="text-indigo-600 hover:text-indigo-900">View Result</a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="text-center py-8">
+        <p class="text-gray-600">No quiz attempts found.</p>
+        <a href="/quiz_list" class="mt-4 inline-block bg-indigo-600 text-white px-6 py-2 rounded-lg hover:bg-indigo-700">
+            Take a Quiz
+        </a>
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

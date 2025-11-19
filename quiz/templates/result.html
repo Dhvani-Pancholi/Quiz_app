@@ -1,0 +1,90 @@
+{% extends 'base.html' %}
+{% block title %}Quiz Results | Quiz & Events{% endblock %}
+
+{% block content %}
+<main class="max-w-4xl mx-auto px-4 py-8">
+    <div class="bg-white rounded-2xl shadow-lg p-6 md:p-8">
+        <div class="text-center mb-8">
+            <h1 class="text-2xl md:text-3xl font-bold text-slate-800">Quiz Results</h1>
+            <p class="text-slate-600 mt-2">{{ submission.quiz.title }}</p>
+        </div>
+
+        <!-- Score  Review -->
+        <div class="bg-indigo-700 text-white rounded-xl p-6 mb-8 shadow-lg">
+            <div class="text-center">
+                <div class="text-lg font-medium">Your Score</div>
+                <div class="text-5xl font-extrabold mt-2 inline-block bg-white/10 px-6 py-3 rounded-full">
+                    {{ submission.score|floatformat:1 }}%
+                </div>
+                <div class="mt-3 text-white/90">Completed by {{ submission.user_name }}</div>
+                <div class="text-sm mt-1 text-white/80">{{ submission.submitted_at|date:"F j, Y, g:i a" }}</div>
+            </div>
+        </div>
+
+        <!-- Answer Review -->
+        <div class="space-y-6">
+            <h2 class="text-xl font-semibold text-slate-800">Review Your Answers</h2>
+            
+            {% for answer in user_answers %}
+            <div class="bg-slate-50 rounded-xl p-6">
+                <h3 class="text-lg font-medium text-slate-800 mb-3">
+                    {{ forloop.counter }}. {{ answer.question.text }}
+                </h3>
+                
+                <div class="space-y-3">
+                    <!-- User Answer -->
+                    <div class="flex items-start gap-3">
+                        <div class="mt-1">
+                            {% if answer.is_correct %}
+                                <svg class="w-5 h-5 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                            {% else %}
+                                <svg class="w-5 h-5 text-rose-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                            {% endif %}
+                        </div>
+                        <div>
+                            <div class="font-medium">Your answer:</div>
+                            <div class="text-slate-600">{{ answer.answer.text }}</div>
+                        </div>
+                    </div>
+
+                    <!-- Correct Answer -->
+                    {% if not answer.is_correct %}
+                    <div class="flex items-start gap-3 pt-2">
+                        <svg class="w-5 h-5 mt-1 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <div>
+                            <div class="font-medium">Correct answer:</div>
+                            <div class="text-slate-600">
+                                {% for ans in answer.question.answers.all %}
+                                    {% if ans.is_correct %}
+                                        {{ ans.text }}
+                                    {% endif %}
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+
+        <div class="mt-8 flex justify-center gap-4">
+            <a href="/" 
+               class="px-6 py-2 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-300" aria-label="Back to Home">
+                Back to Home
+            </a>
+             <a href="quiz_list" 
+               class="px-6 py-2 bg-indigo-600 text-white rounded-full hover:bg-indigo-700 shadow-md focus:outline-none focus:ring-2 focus:ring-indigo-300" aria-label="Try Another Quiz">
+                Try Another Quiz
+            </a>
+        </div>
+    </div>
+</main>
+{% endblock %}
